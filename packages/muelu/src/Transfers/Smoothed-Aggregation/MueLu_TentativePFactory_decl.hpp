@@ -94,7 +94,9 @@ class TentativePFactory : public PFactory {
   ~TentativePFactory() override;
   //@}
 
-  RCP<const ParameterList> GetValidParameterList() const override;
+  MUELU_GETVALIDPARAMETERLIST();
+
+  RCP<const ParameterList> GetValidParameterListImpl() const;
 
   //! Input
   //@{

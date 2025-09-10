@@ -89,7 +89,9 @@ class TentativePFactory_kokkos : public PFactory {
   ~TentativePFactory_kokkos() override;
   //@}
 
-  RCP<const ParameterList> GetValidParameterList() const override;
+  MUELU_GETVALIDPARAMETERLIST();
+
+  RCP<const ParameterList> GetValidParameterListImpl() const;
 
   //! Input
   //@{

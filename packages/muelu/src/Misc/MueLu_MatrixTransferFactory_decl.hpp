@@ -49,7 +49,9 @@ class MatrixTransferFactory : public TwoLevelFactoryBase {
   //! Destructor.
   virtual ~MatrixTransferFactory() = default;
 
-  RCP<const ParameterList> GetValidParameterList() const;
+  MUELU_GETVALIDPARAMETERLIST();
+
+  RCP<const ParameterList> GetValidParameterListImpl() const;
 
   //@}
 
