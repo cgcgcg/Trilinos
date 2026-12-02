@@ -2986,6 +2986,14 @@ class CrsMatrix : public RowMatrix<Scalar, LocalOrdinal, GlobalOrdinal, Node>,
       const size_t numPermutes);
 
   void
+  copyAndPermuteStorageOptimizedGraphNew(
+      const RowMatrix<Scalar, LocalOrdinal, GlobalOrdinal, Node>& srcMat,
+      const size_t numSameIDs,
+      const LocalOrdinal permuteToLIDs[],
+      const LocalOrdinal permuteFromLIDs[],
+      const size_t numPermutes);
+
+  void
   copyAndPermuteNonStorageOptimizedGraph(
       const RowMatrix<Scalar, LocalOrdinal, GlobalOrdinal, Node>& source,
       const size_t numSameIDs,
