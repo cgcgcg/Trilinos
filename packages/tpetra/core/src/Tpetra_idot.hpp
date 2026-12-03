@@ -62,6 +62,7 @@ template <class MV, class ResultView, bool runOnDevice>
 void idotLocal(const ResultView& localResult,
                const MV& X,
                const MV& Y) {
+  Details::ProfilingRegion region("Tpetra::idotLocal");
   using pair_type  = Kokkos::pair<size_t, size_t>;
   using exec_space = typename std::conditional<runOnDevice, typename MV::execution_space, Kokkos::DefaultHostExecutionSpace>::type;
   // if the execution space can access localResult, use it directly. Otherwise need to make a copy.
