@@ -1,337 +1,93 @@
 INCLUDE(TrilinosCreateClientTemplateHeaders)
 
-#Note about the use of wildcard in CMakeLists.txt : CMake dont't know
-#when new files is added.You need to re - run CMake manually to
-#regenerate a build system incorporating the new file.
-#YOU MUST ALSO TOUCH A CMAKE CONFIGURATION FILE WHEN YOU PUSH THE NEW
-#FILE TO FORCE THE RECONFIGURE ON OTHER PEOPLE'S BUILDS.
+# Note about the use of wildcard in CMakeLists.txt: CMake dont't know
+# when new files is added. You need to re-run CMake manually to
+# regenerate a build system incorporating the new file.
+# YOU MUST ALSO TOUCH A CMAKE CONFIGURATION FILE WHEN YOU PUSH THE NEW
+# FILE TO FORCE THE RECONFIGURE ON OTHER PEOPLE'S BUILDS.
 
 #
-#Package - specific configuration options
+# Package-specific configuration options
 #
 
-TRIBITS_CONFIGURE_FILE(${PACKAGE_NAME} _config.hpp)
+TRIBITS_CONFIGURE_FILE(${PACKAGE_NAME}_config.hpp)
 
 #
-#Define the header and source files(and directories)
+# Define the header and source files (and directories)
 #
 
 SET(DIR ${CMAKE_CURRENT_SOURCE_DIR})
 SET(BDIR ${CMAKE_CURRENT_BINARY_DIR})
 
 TRIBITS_INCLUDE_DIRECTORIES(${DIR})
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Graph)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  BrickAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  Containers
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  HybridAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  MatrixTransformation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  PairwiseAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  StructuredAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  StructuredAggregation
-  /
-  coupled
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  StructuredAggregation
-  /
-  uncoupled
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  UncoupledAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  MISAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Graph
-  /
-  UserAggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Headers)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Interface)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Interface
-  /
-  FacadeClasses
-)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Misc)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / MueCentral)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Operators)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Rebalancing)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Smoothers)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  BaseClass
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  BlackBox
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Smoothers
-  /
-  BlockedSmoothers
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  BlockedTransfers
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Classical
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Energy
-  -
-  Minimization
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Energy
-  -
-  Minimization
-  /
-  Solvers
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  GeneralGeometric
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Generic
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Geometric
-  -
-  Interpolation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Matrix
-  -
-  Free
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Petrov
-  -
-  Galerkin
-  -
-  SA
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  SemiCoarsen
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  Smoothed
-  -
-  Aggregation
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Transfers
-  /
-  User
-)
-TRIBITS_INCLUDE_DIRECTORIES(${DIR} / Utils)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /
-  Utils
-  /
-  ForwardDeclaration
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /../
-  adapters
-  /
-  xpetra
-)
-TRIBITS_INCLUDE_DIRECTORIES(
-  ${DIR}
-  /../
-  adapters
-  /
-  tpetra
-)
-IF(${PACKAGE_NAME} _ENABLE_Stratimikos)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    adapters
-    /
-    stratimikos
-  )
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/BrickAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/Containers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/HybridAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/MatrixTransformation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/MISAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/PairwiseAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/StructuredAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/StructuredAggregation/coupled)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/StructuredAggregation/uncoupled)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/UncoupledAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Graph/UserAggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Headers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Interface)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Interface/FacadeClasses)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Misc)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/MueCentral)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Operators)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Rebalancing)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Smoothers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/BaseClass)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/BlackBox)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Smoothers/BlockedSmoothers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/BlockedTransfers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Classical)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Energy-Minimization)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Energy-Minimization/Solvers)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/GeneralGeometric)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Generic)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Geometric-Interpolation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Matrix-Free)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Petrov-Galerkin-SA)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/SemiCoarsen)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/Smoothed-Aggregation)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/User)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Utils)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Utils/ForwardDeclaration)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/xpetra)
+TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/tpetra)
+IF(${PACKAGE_NAME}_ENABLE_Stratimikos)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/stratimikos)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_Thyra)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    adapters
-    /
-    thyra
-  )
+IF(${PACKAGE_NAME}_ENABLE_Thyra)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/thyra)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_Epetra)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    adapters
-    /
-    epetra
-  )
+IF(${PACKAGE_NAME}_ENABLE_Epetra)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/epetra)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_AmgX)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    adapters
-    /
-    amgx
-  )
+IF(${PACKAGE_NAME}_ENABLE_AmgX)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../adapters/amgx)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_Intrepid2)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /
-    Transfers
-    /
-    PCoarsen
-  )
+IF(${PACKAGE_NAME}_ENABLE_Intrepid2)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/Transfers/PCoarsen)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_Experimental)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    research
-    /
-    regionMG
-    /
-    src
-  )
+IF(${PACKAGE_NAME}_ENABLE_Experimental)
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../research/regionMG/src)
 ENDIF()
-IF(${PACKAGE_NAME} _ENABLE_Stratimikos)
+IF(${PACKAGE_NAME}_ENABLE_Stratimikos)
 
 ENDIF()
 IF(TPL_ENABLE_MATLAB)
-  TRIBITS_INCLUDE_DIRECTORIES(
-    ${DIR}
-    /../
-    matlab
-    /
-    src
-  )
+  TRIBITS_INCLUDE_DIRECTORIES(${DIR}/../matlab/src)
 ENDIF()
 
-#Function to generate ETI(explicit template instantiation) files
-#from a template and list of class names
+# Function to generate ETI (explicit template instantiation) files
+# from a template and list of class names
 
-IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
+IF(${PACKAGE_NAME}_ENABLE_SPLIT_ETI_CPP_FILES)
 
   #########################################################
   ## TAW: 2/1/16
@@ -350,20 +106,20 @@ IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
     SKIP_SCALAR_INSTANTIATION
   )
 
-    #Make sure that Tpetra actually defined these variables, even if they
-    #are empty.
-    #TODO : workaround for Tpetra is disabled but Epetra is enabled ?
+    # Make sure that Tpetra actually defined these variables, even if they
+    # are empty.
+    # TODO: workaround for Tpetra is disabled but Epetra is enabled?
     ASSERT_DEFINED(TpetraCore_ETI_SCALARS)
     ASSERT_DEFINED(TpetraCore_ETI_LORDS)
     ASSERT_DEFINED(TpetraCore_ETI_GORDS)
     ASSERT_DEFINED(TpetraCore_ETI_NODES)
 
-    #Exclude GlobalOrdinal types from the list of Scalar types over which
-    #MueLu does ETI.
+    # Exclude GlobalOrdinal types from the list of Scalar types over which
+    # MueLu does ETI.
     #
-    #Look at each entry in Tpetra's list of ETI Scalar types.  If it is
-    #also a Tpetra ETI GlobalOrdinal type, don 't append it to MueLu' s
-    #list of ETI Scalar types.Otherwise, do.
+    # Look at each entry in Tpetra's list of ETI Scalar types.  If it is
+    # also a Tpetra ETI GlobalOrdinal type, don't append it to MueLu's
+    # list of ETI Scalar types.  Otherwise, do.
     SET(MueLu_ETI_SCALARS_TEMP) # start with the empty list
     FOREACH(scalarName IN LISTS TpetraCore_ETI_SCALARS)
       LIST(
@@ -387,31 +143,25 @@ IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
     #MESSAGE("MueLu_ETI_GORDS   = ${MueLu_ETI_GORDS}")
     #MESSAGE("MueLu_ETI_NODES   = ${MueLu_ETI_NODES}")
 
-    #check whether both Epetra and Tpetra are enabled
+    # check whether both Epetra and Tpetra are enabled
     SET(MueLu_ETI_EpetraGuards "")
     SET(MueLu_ETI_EpetraGuards_END "")
     IF(${PACKAGE_NAME}_ENABLE_Epetra)
-      #both Epetra and Tpetra are enabled.The Epetra instantiation needs to be guarded
+      # both Epetra and Tpetra are enabled. The Epetra instantiation needs to be guarded
       SET(MueLu_ETI_EpetraGuards
           "#if ((defined(EPETRA_HAVE_OMP) && (!defined(HAVE_TPETRA_INST_OPENMP) || !defined(HAVE_TPETRA_INST_INT_INT))) || (!defined(EPETRA_HAVE_OMP) && (!defined(HAVE_TPETRA_INST_SERIAL) || !defined(HAVE_TPETRA_INST_INT_INT))))"
       )
       SET(MueLu_ETI_EpetraGuards_END "#endif")
     ENDIF()
 
-    #loop over all ETI_CLASSES
+    # loop over all ETI_CLASSES
     SET(SRCS "")
     FOREACH(CLASS ${ETI_CLASSES})
-      #find spearator of class name and (optional) conditions
-      STRING(
-        FIND ${
-             CLASS}
-             "-"
-             DASHPOS
-      )
+      # find spearator of class name and (optional) conditions
+      STRING(FIND ${CLASS} "-" DASHPOS)
       IF('${DASHPOS}' STREQUAL '-1')
         STRING(
-          SUBSTRING ${
-                    CLASS}
+          SUBSTRING ${CLASS}
                     0
                     ${DASHPOS}
                     CLASS_NAME
@@ -421,8 +171,7 @@ IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
         SET(CONDITION_NAME_END "")
       ELSE()
         STRING(
-          SUBSTRING ${
-                    CLASS}
+          SUBSTRING ${CLASS}
                     0
                     ${DASHPOS}
                     CLASS_NAME
@@ -483,10 +232,10 @@ IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
                 "${PROCESSED_FILE}"
       )
 
-      #If Epetra is enabled, instantiate it on < double, int, int, EpetraNode>
-      #Note : no Epetra64 support in MueLu
-      #EpetraNode is defined in the template file depending on the enabled
-      #Kokkos nodes(either Serial or OpenMP)
+      # If Epetra is enabled, instantiate it on <double,int,int,EpetraNode>
+      # Note: no Epetra64 support in MueLu
+      # EpetraNode is defined in the template file depending on the enabled
+      # Kokkos nodes (either Serial or OpenMP)
       IF(${PACKAGE_NAME}_ENABLE_Epetra)
         IF(${SKIP_SCALAR_INSTANTIATION})
           CONFIGURE_FILE("${TEMPLATE_FILE_DIR}/MueLu_ETI_LO_GO_NO_Epetra.tmpl" ${FINAL_FILE_NAME}_Epetra.cpp)
@@ -497,7 +246,7 @@ IF(${PACKAGE_NAME} _ENABLE_SPLIT_ETI_CPP_FILES)
         ENDIF()
       ENDIF()
 
-      #Create the cpp file for all combinations of template parameters
+      # Create the cpp file for all combinations of template parameters
       FOREACH(NT ${MueLu_ETI_NODES})
         TPETRA_MANGLE_TEMPLATE_PARAMETER(NT_MANGLED "${NT}")
         TPETRA_NODE_MACRO_NAME(NT_MACRO_NAME "${NT}")
@@ -601,17 +350,11 @@ ELSE() # do not split cpp files
   )
     SET(SRCS "")
     FOREACH(CLASS ${ETI_CLASSES})
-      #find spearator of class name and (optional) conditions
-      STRING(
-        FIND ${
-             CLASS}
-             "-"
-             DASHPOS
-      )
+      # find spearator of class name and (optional) conditions
+      STRING(FIND ${CLASS} "-" DASHPOS)
       IF('${DASHPOS}' STREQUAL '-1')
         STRING(
-          SUBSTRING ${
-                    CLASS}
+          SUBSTRING ${CLASS}
                     0
                     ${DASHPOS}
                     CLASS_NAME
@@ -621,8 +364,7 @@ ELSE() # do not split cpp files
         SET(CONDITION_NAME_END "")
       ELSE()
         STRING(
-          SUBSTRING ${
-                    CLASS}
+          SUBSTRING ${CLASS}
                     0
                     ${DASHPOS}
                     CLASS_NAME
@@ -683,8 +425,8 @@ ELSE() # do not split cpp files
                 "${PROCESSED_FILE}"
       )
 
-      #the following generates one cpp file for all instantiations and
-      #enabled configurations
+      # the following generates one cpp file for all instantiations and
+      # enabled configurations
       CONFIGURE_FILE(${TEMPLATE_FILE} ${FINAL_FILE_NAME})
       #MESSAGE("Configure file ${FINAL_FILE_NAME} using template ${TEMPLATE_FILE}")
       SET(SRCS ${SRCS} ${FINAL_FILE_NAME})
@@ -771,17 +513,16 @@ SET(SOURCES ${MUELU_ETI_CPP_SOURCES})
 APPEND_GLOB(SOURCES */*.cpp)
 
 #
-#Explicit instantiation
+# Explicit instantiation
 #
 
-#Header file
-#TODO : make a loop
+# Header file
+# TODO: make a loop
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/BrickAggregation NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/Containers NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/HybridAggregation NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/MatrixTransformation NOSIERRABJAM)
-TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/MISAggregation NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/PairwiseAggregation NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/StructuredAggregation NOSIERRABJAM)
 TRILINOS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/Graph/StructuredAggregation/coupled NOSIERRABJAM)
@@ -820,7 +561,7 @@ IF(TPL_ENABLE_MATLAB)
   TRIBITS_CREATE_CLIENT_TEMPLATE_HEADERS(${DIR}/../matlab/src)
 ENDIF()
 
-#Cpp file
+# Cpp file
 IF(${PACKAGE_NAME}_ENABLE_EXPLICIT_INSTANTIATION)
   CONFIGURE_FILE(${DIR}/Utils/ExplicitInstantiation/${PACKAGE_NAME}_ExplicitInstantiation.hpp.in ${BDIR}/MueLu_ExplicitInstantiation.hpp)
   APPEND_GLOB(SOURCES ${DIR}/Utils/ExplicitInstantiation/*.cpp)
@@ -843,7 +584,6 @@ TRIBITS_ADD_LIBRARY(
   HEADERS ${HEADERS}
   SOURCES ${SOURCES}
 )
-# touch CMakeLists.txt because a new file was created in Utils/ExplicitInstantiation of Utils/ForwardDeclaration
 # touch CMakeLists.txt because a new file was created in Utils/ExplicitInstantiation of Utils/ForwardDeclaration
 # touch CMakeLists.txt because a new file was created in Utils/ExplicitInstantiation of Utils/ForwardDeclaration
 # touch CMakeLists.txt because a new file was created in Utils/ExplicitInstantiation of Utils/ForwardDeclaration
