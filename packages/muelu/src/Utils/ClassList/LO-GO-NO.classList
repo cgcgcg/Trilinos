@@ -15,6 +15,13 @@ LWGraph
 LWGraph_kokkos
 LocalLexicographicIndexManager
 LocalOrdinalTransferFactory
+MISAggregationCommHelper
+MISAggregationFactory
+MISAggregationPhase1Algorithm
+MISAggregationPhase2aAlgorithm
+MISAggregationPhase2bAlgorithm
+MISAggregationPhase2cAlgorithm
+MISAggregationPhase3Algorithm
 OnePtAggregationAlgorithm
 PreserveDirichletAggregationAlgorithm
 PRFactory

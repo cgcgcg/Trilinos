@@ -111,6 +111,7 @@ TRIBITS_COPY_FILES_TO_BINARY_DIR(
     MinvA.xml
     MinvA_ProjM.xml
     MinvA_ProjMinv.xml
+    mis_aggregation.xml
     multiPhys4x4.mat
     multiPhys4x4.mat
     multiphys_blocked_smoother.xml
@@ -528,6 +529,15 @@ IF(${PACKAGE_NAME}_ENABLE_Zoltan)
       ARGS "--linAlgebra=Tpetra --xml=scaling_distance2_agg.xml --its=15"
       NUM_MPI_PROCS 4
       COMM mpi # HAVE_MPI required
+      PASS_REGULAR_EXPRESSION "Belos converged"
+    )
+
+    TRIBITS_ADD_TEST(
+      Driver
+      NAME "DriverTpetra_MISAggregation"
+      ARGS "--linAlgebra=Tpetra --xml=mis_aggregation.xml --its=25"
+      NUM_MPI_PROCS 1
+      COMM serial mpi
       PASS_REGULAR_EXPRESSION "Belos converged"
     )
 

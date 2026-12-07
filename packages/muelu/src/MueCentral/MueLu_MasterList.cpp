@@ -221,6 +221,10 @@ namespace MueLu {
   "<Parameter name=\"aggregation: phase2a agg factor\" type=\"double\" value=\"0.5\"/>"
   "<Parameter name=\"aggregation: error on nodes with no on-rank neighbors\" type=\"bool\" value=\"false\"/>"
   "<Parameter name=\"aggregation: phase3 avoid singletons\" type=\"bool\" value=\"false\"/>"
+  "<Parameter name=\"aggregation: mis remote leftovers\" type=\"bool\" value=\"true\"/>"
+  "<Parameter name=\"aggregation: mis rank priority\" type=\"string\" value=\"ml\"/>"
+  "<Parameter name=\"aggregation: mis remote leftovers\" type=\"bool\" value=\"true\"/>"
+  "<Parameter name=\"aggregation: mis rank priority\" type=\"string\" value=\"ml\"/>"
   "<Parameter name=\"aggregation: allow empty prolongator columns\" type=\"bool\" value=\"false\"/>"
   "<Parameter name=\"aggregation: preserve Dirichlet points\" type=\"bool\" value=\"false\"/>"
   "<Parameter name=\"aggregation: dropping may create Dirichlet\" type=\"bool\" value=\"true\"/>"
@@ -725,6 +729,14 @@ namespace MueLu {
          ("aggregation: error on nodes with no on-rank neighbors","aggregation: error on nodes with no on-rank neighbors")
       
          ("aggregation: phase3 avoid singletons","aggregation: phase3 avoid singletons")
+      
+         ("aggregation: mis remote leftovers","aggregation: mis remote leftovers")
+      
+         ("aggregation: mis rank priority","aggregation: mis rank priority")
+      
+         ("aggregation: mis remote leftovers","aggregation: mis remote leftovers")
+      
+         ("aggregation: mis rank priority","aggregation: mis rank priority")
       
          ("aggregation: allow empty prolongator columns","aggregation: allow empty prolongator columns")
       

@@ -112,6 +112,7 @@
 #include "MueLu_TransPFactory_fwd.hpp"
 #include "MueLu_RfromP_Or_TransP_fwd.hpp"
 #include "MueLu_UncoupledAggregationFactory_fwd.hpp"
+#include "MueLu_MISAggregationFactory_fwd.hpp"
 #include "MueLu_HybridAggregationFactory_fwd.hpp"
 #include "MueLu_UnsmooshFactory_fwd.hpp"
 #include "MueLu_UserAggregationFactory_fwd.hpp"

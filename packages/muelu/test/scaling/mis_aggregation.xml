@@ -1,0 +1,35 @@
+<ParameterList name="MueLu">
+  <!--
+    Smoothed aggregation with MIS aggregation (a port of ML's MIS aggregation).
+    MIS aggregates are coupled, i.e. they can span processors.
+  -->
+  <Parameter        name="verbosity"                            type="string"   value="high"/>
+
+  <Parameter        name="number of equations"                  type="int"      value="1"/>
+
+  <Parameter        name="coarse: max size"                     type="int"      value="1000"/>
+
+  <Parameter        name="multigrid algorithm"                  type="string"   value="sa"/>
+
+  <!-- ===========  AGGREGATION  =========== -->
+  <Parameter        name="aggregation: type"                    type="string"   value="mis"/>
+  <Parameter        name="aggregation: drop scheme"             type="string"   value="classical"/>
+  <Parameter        name="aggregation: drop tol"                type="double"   value="0.0"/>
+  <!-- Phase 2c: put leftover nodes into adjacent aggregates owned by other ranks. -->
+  <Parameter        name="aggregation: mis remote leftovers"    type="bool"     value="true"/>
+  <!-- Priority of ranks in the root selection: "hash" (hash of the rank) or "ml" (lower rank first, as in ML) -->
+  <Parameter        name="aggregation: mis rank priority"       type="string"   value="ml"/>
+  <!-- ML's "phase3_agg_creation" -->
+  <Parameter        name="aggregation: phase2a agg factor"      type="double"   value="0.5"/>
+
+  <!-- ===========  SMOOTHING  =========== -->
+  <Parameter        name="smoother: type"                       type="string"   value="RELAXATION"/>
+  <ParameterList    name="smoother: params">
+    <Parameter      name="relaxation: type"                     type="string"   value="Symmetric Gauss-Seidel"/>
+    <Parameter      name="relaxation: sweeps"                   type="int"      value="1"/>
+  </ParameterList>
+
+  <!-- ===========  REPARTITIONING  =========== -->
+  <Parameter        name="repartition: enable"                  type="bool"     value="false"/>
+
+</ParameterList>

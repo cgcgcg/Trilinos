@@ -832,6 +832,42 @@
     </parameter>
 
     <parameter>
+      <name>aggregation: mis remote leftovers</name>
+      <type>bool</type>
+      <default>true</default>
+      <description>MIS aggregation only. Turn on/off phase 2c, which adds leftover nodes to adjacent aggregates owned by other ranks.</description>
+      <visible>false</visible>
+      <comment-ML>parameter not existing in ML</comment-ML>
+    </parameter>
+
+    <parameter>
+      <name>aggregation: mis rank priority</name>
+      <type>string</type>
+      <default>"ml"</default>
+      <description>MIS aggregation only. Priority of ranks in the root selection: a node waits while an undecided node of a rank with higher priority is within distance 2. Possible values: "hash" (a hash of the rank), "ml" (lower rank first, as in ML; this serializes along chains of ranks).</description>
+      <visible>false</visible>
+      <comment-ML>parameter not existing in ML</comment-ML>
+    </parameter>
+
+    <parameter>
+      <name>aggregation: mis remote leftovers</name>
+      <type>bool</type>
+      <default>true</default>
+      <description>MIS aggregation only. Turn on/off phase 2c, which adds leftover nodes to adjacent aggregates owned by other ranks.</description>
+      <visible>false</visible>
+      <comment-ML>parameter not existing in ML</comment-ML>
+    </parameter>
+
+    <parameter>
+      <name>aggregation: mis rank priority</name>
+      <type>string</type>
+      <default>"ml"</default>
+      <description>MIS aggregation only. Priority of ranks in the root selection: a node waits while an undecided node of a rank with higher priority is within distance 2. Possible values: "hash" (a hash of the rank), "ml" (lower rank first, as in ML; this serializes along chains of ranks).</description>
+      <visible>false</visible>
+      <comment-ML>parameter not existing in ML</comment-ML>
+    </parameter>
+
+    <parameter>
       <name>aggregation: allow empty prolongator columns</name>
       <type>bool</type>
       <default>false</default>
