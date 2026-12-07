@@ -115,6 +115,7 @@ IF(${PACKAGE_NAME}_HAVE_TPETRA_SOLVER_STACK OR ${PACKAGE_NAME}_HAVE_EPETRA_SOLVE
       isorropia.xml
       material.mm
       material.xml
+      mis_aggregation.xml
       multiPhys4x4.mat
       multiPhys4x4.mat
       null1.mat
@@ -474,6 +475,16 @@ IF(${PACKAGE_NAME}_HAVE_TPETRA_SOLVER_STACK)
     POSTFIX_AND_ARGS_1 "Repeat" --linAlgebra=Tpetra --reruns=3 --stacked-timer
     NUM_MPI_PROCS 4
     COMM mpi # HAVE_MPI required
+  )
+
+  #MIS aggregation(aggregates span processors)
+  TRIBITS_ADD_TEST(
+    Driver
+    NAME "DriverTpetra_MISAggregation"
+    ARGS "--linAlgebra=Tpetra --xml=mis_aggregation.xml --its=25"
+    NUM_MPI_PROCS 1
+    COMM serial mpi
+    PASS_REGULAR_EXPRESSION "Belos converged"
   )
 
 ENDIF()

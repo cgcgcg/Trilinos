@@ -46,6 +46,7 @@ APPEND_SET(
   KokkosTuning.cpp
   MapTransferFactory.cpp
   Memory.cpp
+  MISAggregationFactory.cpp
   MueLu_UnitTests.cpp
   MueLu_TestHelpers.cpp
   MultiVectorTransferFactory.cpp

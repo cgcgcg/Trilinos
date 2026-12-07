@@ -59,6 +59,27 @@ using LWGraph [[maybe_unused]] = MueLu::LWGraph<LocalOrdinal, GlobalOrdinal, Nod
 #ifdef MUELU_LWGRAPH_KOKKOS_SHORT
 using LWGraph_kokkos [[maybe_unused]] = MueLu::LWGraph_kokkos<LocalOrdinal, GlobalOrdinal, Node>;
 #endif
+#ifdef MUELU_MISAGGREGATIONCOMMHELPER_SHORT
+using MISAggregationCommHelper [[maybe_unused]] = MueLu::MISAggregationCommHelper<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONFACTORY_SHORT
+using MISAggregationFactory [[maybe_unused]] = MueLu::MISAggregationFactory<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONPHASE1ALGORITHM_SHORT
+using MISAggregationPhase1Algorithm [[maybe_unused]] = MueLu::MISAggregationPhase1Algorithm<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONPHASE2AALGORITHM_SHORT
+using MISAggregationPhase2aAlgorithm [[maybe_unused]] = MueLu::MISAggregationPhase2aAlgorithm<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONPHASE2BALGORITHM_SHORT
+using MISAggregationPhase2bAlgorithm [[maybe_unused]] = MueLu::MISAggregationPhase2bAlgorithm<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONPHASE2CALGORITHM_SHORT
+using MISAggregationPhase2cAlgorithm [[maybe_unused]] = MueLu::MISAggregationPhase2cAlgorithm<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
+#ifdef MUELU_MISAGGREGATIONPHASE3ALGORITHM_SHORT
+using MISAggregationPhase3Algorithm [[maybe_unused]] = MueLu::MISAggregationPhase3Algorithm<LocalOrdinal, GlobalOrdinal, Node>;
+#endif
 #ifdef MUELU_LOCALLEXICOGRAPHICINDEXMANAGER_SHORT
 using LocalLexicographicIndexManager [[maybe_unused]] = MueLu::LocalLexicographicIndexManager<LocalOrdinal, GlobalOrdinal, Node>;
 #endif

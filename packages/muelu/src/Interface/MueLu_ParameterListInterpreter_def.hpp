@@ -73,6 +73,7 @@
 #include "MueLu_Zoltan2Interface.hpp"
 #include "MueLu_NodePartitionInterface.hpp"
 #include "MueLu_LowPrecisionFactory.hpp"
+#include "MueLu_MISAggregationFactory.hpp"
 
 #include "MueLu_CoalesceDropFactory_kokkos.hpp"
 #include "MueLu_SemiCoarsenPFactory_kokkos.hpp"
@@ -1026,7 +1027,7 @@ void ParameterListInterpreter<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
   MUELU_SET_VAR_2LIST(paramList, defaultList, "reuse: type", std::string, reuseType);
 
   MUELU_SET_VAR_2LIST(paramList, defaultList, "aggregation: type", std::string, aggType);
-  TEUCHOS_TEST_FOR_EXCEPTION(!strings({"uncoupled", "coupled", "brick", "matlab", "notay", "classical"}).count(aggType),
+  TEUCHOS_TEST_FOR_EXCEPTION(!strings({"uncoupled", "coupled", "mis", "brick", "matlab", "notay", "classical"}).count(aggType),
                              Exceptions::RuntimeError, "Unknown aggregation algorithm: \"" << aggType << "\". Please consult User's Guide.");
 
   // Only doing this for classical because otherwise, the gold tests get broken badly
@@ -1185,6 +1186,21 @@ void ParameterListInterpreter<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
                                    Exceptions::RuntimeError,
                                    "MIS2 algorithms require the use of a symmetrized graph. Please set \"aggregation: symmetrize graph after dropping\" to \"true\".");
     }
+  } else if (aggType == "mis") {
+    aggFactory = rcp(new MISAggregationFactory());
+    ParameterList aggParams;
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 1", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 2a", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 2b", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 3", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: phase2a agg factor", double, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: preserve Dirichlet points", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: mis remote leftovers", bool, aggParams);
+    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: mis rank priority", std::string, aggParams);
+    aggFactory->SetParameterList(aggParams);
+    // make sure that the aggregation factory has all necessary data
+    aggFactory->SetFactory("DofsPerNode", manager.GetFactory("Graph"));
+    aggFactory->SetFactory("Graph", manager.GetFactory("Graph"));
   } else if (aggType == "brick") {
     aggFactory = rcp(new BrickAggregationFactory());
     ParameterList aggParams;
@@ -1281,6 +1297,10 @@ void ParameterListInterpreter<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
 
   // Tentative P
   MUELU_KOKKOS_FACTORY(Ptent, TentativePFactory, TentativePFactory_kokkos);
+  if (aggType == "mis") {
+    // MIS aggregates can span processors, which only the non-Kokkos TentativePFactory supports.
+    Ptent = rcp(new TentativePFactory());
+  }
   ParameterList ptentParams;
   if (paramList.isSublist("matrixmatrix: kernel params"))
     ptentParams.sublist("matrixmatrix: kernel params", false) = paramList.sublist("matrixmatrix: kernel params");
