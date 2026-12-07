@@ -1,36 +1,34 @@
 Aggregates
-            AggregationPhase1Algorithm
-                AggregationPhase2aAlgorithm
-                    AggregationPhase2bAlgorithm
-                        AggregationPhase3Algorithm
-                            AggregationStructuredAlgorithm
-                                AmalgamationInfo
-                                    GlobalLexicographicIndexManager
-                                        HybridAggregationFactory
-                                            IndexManager
-                                                IndexManager_kokkos
-                                                    InterfaceAggregationAlgorithm
-                                                        InterfaceMappingTransferFactory
-                                                            IsorropiaInterface -
-        #if defined (HAVE_MUELU_ISORROPIA) &&
-    defined(HAVE_MPI)
-        LWGraph
-    LWGraph_kokkos
-    MISAggregationCommHelper
-    MISAggregationFactory
-    MISAggregationPhase1Algorithm
-    MISAggregationPhase2aAlgorithm
-    MISAggregationPhase2bAlgorithm
-    MISAggregationPhase2cAlgorithm
-    MISAggregationPhase3Algorithm
-    LocalLexicographicIndexManager
-    LocalOrdinalTransferFactory
-    OnePtAggregationAlgorithm
-    PreserveDirichletAggregationAlgorithm
-    PRFactory
-    RebalanceMapFactory
-    RepartitionInterface
-    StructuredAggregationFactory_kokkos
-    UncoupledAggregationFactory
-    UncoupledIndexManager
-    UserAggregationFactory
+AggregationPhase1Algorithm
+AggregationPhase2aAlgorithm
+AggregationPhase2bAlgorithm
+AggregationPhase3Algorithm
+AggregationStructuredAlgorithm
+AmalgamationInfo
+GlobalLexicographicIndexManager
+HybridAggregationFactory
+IndexManager
+IndexManager_kokkos
+InterfaceAggregationAlgorithm
+InterfaceMappingTransferFactory
+IsorropiaInterface - #if defined(HAVE_MUELU_ISORROPIA) && defined(HAVE_MPI)
+LWGraph
+LWGraph_kokkos
+LocalLexicographicIndexManager
+LocalOrdinalTransferFactory
+MISAggregationCommHelper
+MISAggregationFactory
+MISAggregationPhase1Algorithm
+MISAggregationPhase2aAlgorithm
+MISAggregationPhase2bAlgorithm
+MISAggregationPhase2cAlgorithm
+MISAggregationPhase3Algorithm
+OnePtAggregationAlgorithm
+PreserveDirichletAggregationAlgorithm
+PRFactory
+RebalanceMapFactory
+RepartitionInterface
+StructuredAggregationFactory_kokkos
+UncoupledAggregationFactory
+UncoupledIndexManager
+UserAggregationFactory
