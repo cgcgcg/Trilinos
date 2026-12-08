@@ -13,7 +13,12 @@
 /// \file Tpetra_CrsSingletonFilter_LinearProblem_def.hpp
 /// \brief Definition of the Tpetra::CrsSingletonFilter_LinearProblem class
 
+#include "Teuchos_FancyOStream_decl.hpp"
+#include "Teuchos_VerbosityLevel.hpp"
 #include "Tpetra_CrsSingletonFilter_LinearProblem_decl.hpp"
+#include "Tpetra_Details_Behavior.hpp"
+#include "Tpetra_Details_LocalMap.hpp"
+#include "View/Kokkos_ViewCtor.hpp"
 
 namespace Tpetra {
 
@@ -871,12 +876,42 @@ void CrsSingletonFilter_LinearProblem<Scalar, LocalOrdinal, GlobalOrdinal, Node>
 
 //==============================================================================
 
+namespace Details {
+template <class local_map_type>
+struct SortToFit {
+  using local_ordinal_type = typename local_map_type::local_ordinal_type;
+  local_map_type lclMap_;
+  const local_ordinal_type INVALID = Tpetra::Details::OrdinalTraits<local_ordinal_type>::invalid();
+
+  SortToFit(local_map_type& lclMap)
+    : lclMap_(lclMap) {}
+
+  KOKKOS_FUNCTION
+  bool operator()(size_t i, size_t j) const {
+    const bool i_is_local = (lclMap_.getLocalElement(i) != INVALID);
+    const bool j_is_local = (lclMap_.getLocalElement(j) != INVALID);
+    if (i_is_local) {
+      if (j_is_local)
+        return i < j;
+      else
+        return true;
+    } else {
+      if (j_is_local)
+        return false;
+      else
+        return i < j;
+    }
+  }
+};
+}  // namespace Details
+
 template <class Scalar, class LocalOrdinal, class GlobalOrdinal, class Node>
 Teuchos::RCP<const Tpetra::Map<LocalOrdinal, GlobalOrdinal, Node>>
 CrsSingletonFilter_LinearProblem<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
     GenerateReducedMap(const Teuchos::RCP<const map_type>& originalMap,
                        const Teuchos::RCP<vector_type_int>& mapColors, int color,
-                       bool locally_sort_gids) {
+                       bool locally_sort_gids,
+                       const Teuchos::RCP<const map_type>& fitToMap) {
   Teuchos::RCP<const map_type> reducedMap;
   bool canRunOnHost = std::is_same_v<typename device_type::memory_space, Kokkos::HostSpace>;
   if (run_on_host_ && canRunOnHost) {
@@ -926,7 +961,13 @@ CrsSingletonFilter_LinearProblem<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
     }
     if (locally_sort_gids) {
       // locally-sort the matched GIDs
-      Kokkos::sort(execution_space(), indexList);
+      if (fitToMap.is_null()) {
+        Kokkos::sort(execution_space(), indexList);
+      } else {
+        auto lclMap = fitToMap->getLocalMap();
+        Details::SortToFit cmp(lclMap);
+        Kokkos::sort(execution_space(), indexList, cmp);
+      }
     }
 
     // Create the reduced map using the collected indices
@@ -965,8 +1006,8 @@ void CrsSingletonFilter_LinearProblem<Scalar, LocalOrdinal, GlobalOrdinal, Node>
 
   // Generate reduced row and column maps
   if (SingletonsDetected()) {
-    ReducedMatrixRowMap_ = GenerateReducedMap(FullMatrixRowMap(), RowMapColors_, 0);
-    ReducedMatrixColMap_ = GenerateReducedMap(FullMatrixColMap(), ColMapColors_, 0);
+    ReducedMatrixRowMap_ = GenerateReducedMap(FullMatrixRowMap(), RowMapColors_, 0, true);
+    ReducedMatrixColMap_ = GenerateReducedMap(FullMatrixColMap(), ColMapColors_, 0, true, ReducedMatrixRowMap_);
 
     // Create domain and range map colorings by exporting map coloring of column and row maps
     auto importer = FullCrsMatrix()->getCrsGraph()->getImporter();
@@ -1406,7 +1447,7 @@ void CrsSingletonFilter_LinearProblem<Scalar, LocalOrdinal, GlobalOrdinal, Node>
     // Update Reduced LHS (Puts any initial guess values into reduced system)
 
     ReducedLHS_->putScalar(0.0);  // zero out Reduced LHS
-    ReducedRHS_->doImport(*FullLHS, *Full2ReducedRHSImporter_, Tpetra::INSERT);
+    ReducedLHS_->doImport(*FullLHS, *Full2ReducedRHSImporter_, Tpetra::INSERT);
 
     FullLHS->putScalar(0.0);  // zero out Full LHS since we will inject values as we get them
 
