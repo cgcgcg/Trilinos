@@ -327,6 +327,9 @@ namespace Belos {
     ///   call this method immediately after calling \c solve().
     bool isLOADetected() const override { return loaDetected_; }
 
+    MagnitudeType getConditionEstimate() const {return condEstimate_;}
+    Teuchos::ArrayRCP<ComplexType> getEigenEstimates() const {return eigenEstimates_;}
+
     //! Return the residual status test
     const StatusTestResNorm<ScalarType,MV,OP,DM> *
     getResidualStatusTest() const { return impConvTest_.getRawPtr(); }
@@ -470,6 +473,7 @@ namespace Belos {
     static constexpr int outputStyle_default_ = Belos::General;
     static constexpr int outputFreq_default_ = -1;
     static constexpr int defQuorum_default_ = 1;
+    static constexpr bool genCondEst_default_ = false;
     static constexpr const char * impResScale_default_ = "Norm of Preconditioned Initial Residual";
     static constexpr const char * expResScale_default_ = "Norm of Initial Residual";
     static constexpr const char * label_default_ = "Belos";
@@ -491,6 +495,8 @@ namespace Belos {
     // Internal state variables.
     bool isSet_, isSTSet_, expResTest_;
     bool loaDetected_;
+    MagnitudeType condEstimate_;
+    Teuchos::ArrayRCP<ComplexType> eigenEstimates_;
   };
 
 
@@ -515,6 +521,7 @@ PseudoBlockGmresSolMgr<ScalarType,MV,OP,DM>::PseudoBlockGmresSolMgr() :
   orthoType_(orthoType_default_),
   impResScale_(impResScale_default_),
   expResScale_(expResScale_default_),
+  genCondEst_(genCondEst_default_),
   resScaleFactor_(DefaultSolverParameters::resScaleFactor),
   label_(label_default_),
   isSet_(false),
@@ -547,6 +554,7 @@ PseudoBlockGmresSolMgr (const Teuchos::RCP<LinearProblem<ScalarType,MV,OP,DM> > 
   orthoType_(orthoType_default_),
   impResScale_(impResScale_default_),
   expResScale_(expResScale_default_),
+  genCondEst_(genCondEst_default_),
   resScaleFactor_(DefaultSolverParameters::resScaleFactor),
   label_(label_default_),
   isSet_(false),
@@ -928,6 +936,20 @@ setParameters (const Teuchos::RCP<Teuchos::ParameterList>& params)
     }
   }
 
+  // Condition estimate
+  if (params->isParameter ("Estimate Condition Number")) {
+    genCondEst_ = params->get ("Estimate Condition Number", genCondEst_default_);
+
+    if (!params->isParameter("Keep Hessenberg"))
+      keepHessenberg_ = true;
+
+    if (genCondEst_)
+      TEUCHOS_TEST_FOR_EXCEPTION(!keepHessenberg_, std::runtime_error, "Belos::BlockGmresSolMgr: \"Estimate Condition Number\" = true requires \"Keep Hessenberg\" = true")
+
+    // Update parameter in our list.
+    params_->set("Estimate Condition Number", genCondEst_);
+  }
+
   // Create status tests if we need to.
 
   // Get the deflation quorum, or number of converged systems before deflation is allowed
@@ -1018,6 +1040,8 @@ PseudoBlockGmresSolMgr<ScalarType,MV,OP,DM>::getValidParameters() const
     pl->set("Deflation Quorum", static_cast<int>(defQuorum_default_),
       "The number of linear systems that need to converge before\n"
       "they are deflated.  This number should be <= block size.");
+    pl->set("Estimate Condition Number", static_cast<bool>(genCondEst_default_),
+      "Whether or not to estimate the condition number of the preconditioned system.");
     pl->set("Output Stream", Teuchos::rcpFromRef(std::cout),
       "A reference-counted pointer to the output stream where all\n"
       "solver output is sent.");
@@ -1255,11 +1279,35 @@ ReturnType PseudoBlockGmresSolMgr<ScalarType,MV,OP,DM>::solve() {
       block_gmres_iter->initialize(newState);
       int numRestarts = 0;
 
+      bool doCondEst = genCondEst_;
+      eigenEstimates_.resize(0);
+      condEstimate_ = -Teuchos::ScalarTraits<MagnitudeType>::one();
+
       while(1) {
 
         // tell block_gmres_iter to iterate
         try {
           block_gmres_iter->iterate();
+
+          if (doCondEst) {
+            // Compute condition estimate
+            auto state = block_gmres_iter->getState();
+            auto H = *state.H;
+            ApproximateSpectrumHessenberg<ScalarType>(H, eigenEstimates_);
+
+            MagnitudeType lambda_min = std::abs(eigenEstimates_[0]);
+            MagnitudeType lambda_max = std::abs(eigenEstimates_[0]);
+            for (int k = 1; k < eigenEstimates_.size(); k++) {
+              auto ev = eigenEstimates_[k];
+              auto abs_ev = std::abs(ev);
+              lambda_min = std::min(lambda_min, abs_ev);
+              lambda_max = std::max(lambda_max, abs_ev);
+            }
+            // It's OK for the condition number to be Inf.
+            condEstimate_ = lambda_max / lambda_min;
+
+            doCondEst = false;
+          }
 
           ////////////////////////////////////////////////////////////////////////////////////
           //
