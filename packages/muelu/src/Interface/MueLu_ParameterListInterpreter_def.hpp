@@ -1584,14 +1584,14 @@ bool ParameterListInterpreter<Scalar, LocalOrdinal, GlobalOrdinal, Node>::
   } else if (aggType == "mis") {
     aggFactory = rcp(new MISAggregationFactory());
     ParameterList aggParams;
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 1", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 2a", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 2b", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: enable phase 3", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: phase2a agg factor", double, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: preserve Dirichlet points", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: mis remote leftovers", bool, aggParams);
-    MUELU_TEST_AND_SET_PARAM_2LIST(paramList, defaultList, "aggregation: mis rank priority", std::string, aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: enable phase 1", aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: enable phase 2a", aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: enable phase 2b", aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: enable phase 3", aggParams);
+    test_and_set_param_2list<double>(paramList, defaultList, "aggregation: phase2a agg factor", aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: preserve Dirichlet points", aggParams);
+    test_and_set_param_2list<bool>(paramList, defaultList, "aggregation: mis remote leftovers", aggParams);
+    test_and_set_param_2list<std::string>(paramList, defaultList, "aggregation: mis rank priority", aggParams);
     aggFactory->SetParameterList(aggParams);
 
     // make sure that the aggregation factory has all necessary data

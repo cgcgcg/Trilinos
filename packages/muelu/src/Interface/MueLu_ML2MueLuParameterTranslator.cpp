@@ -507,8 +507,11 @@ Teuchos::RCP<Teuchos::ParameterList> ML2MueLuParameterTranslator::SetParameterLi
       if (valuestr == "Uncoupled" || valuestr == "Uncoupled-MIS") {
         mueluss << "<Parameter name=\"aggregation: type\"      type=\"string\"     value=\"uncoupled\"/>" << std::endl;
         mueluss << "<Parameter name=\"aggregation: backend\"      type=\"string\"     value=\"host\"/>" << std::endl;
+      } else if (valuestr == "mis") {
+        mueluss << "<Parameter name=\"aggregation: type\"      type=\"string\"     value=\"mis\"/>" << std::endl;
+        mueluss << "<Parameter name=\"aggregation: backend\"      type=\"string\"     value=\"host\"/>" << std::endl;
       } else
-        TEUCHOS_TEST_FOR_EXCEPTION(true, MueLu::Exceptions::RuntimeError, "Only \"Uncoupled\" aggregation is supported, not \"" << valuestr << "\"\n");
+        TEUCHOS_TEST_FOR_EXCEPTION(true, MueLu::Exceptions::RuntimeError, "Only \"Uncoupled\" and \"mis\" aggregation are supported, not \"" << valuestr << "\"\n");
       hasBeenProcessed = true;
     }
 
