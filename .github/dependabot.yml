@@ -18,3 +18,12 @@ updates:
       pip:
         patterns:
           - "*"
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    target-branch: develop
+    groups:
+      pre-commit:
+        patterns:
+          - "*"
